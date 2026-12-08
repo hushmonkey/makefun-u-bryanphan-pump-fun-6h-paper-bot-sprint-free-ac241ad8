@@ -16,16 +16,16 @@ LPS = makefun_bot.LAMPORTS_PER_SOL
 FEE_BPS = 125
 
 MAX_AGE = 3
-STAKE = 30_000_000          # 0.03 SOL aim per coin
+STAKE = 20_000_000          # 0.02 SOL aim per coin
 MIN_BUY = 5_000_000         # 0.005 SOL
-MIN_REAL = 500_000_000      # 0.5 SOL
+MIN_REAL = 1_000_000_000    # 1 SOL
 MAX_REAL = 30_000_000_000   # 30 SOL
 MAX_DEV_BUY = 2_500_000_000
 MAX_BUYERS = 4
 MIN_BUYERS = 1
-TP_BPS = 1000               # +10%
-SL_BPS = 800                # -8%
-MAX_HOLD = 8
+TP_BPS = 800                # +8%
+SL_BPS = 600                # -6%
+MAX_HOLD = 6
 BUY_SLIP = 10000
 
 coins = {}
@@ -175,6 +175,8 @@ def on_batch(state, batch):
         if c["dev_buy"] > MAX_DEV_BUY:
             continue
         if len(c["buyers"]) < MIN_BUYERS or len(c["buyers"]) > MAX_BUYERS:
+            continue
+        if c["bought"] - c["sold_others"] <= 0:
             continue
         room = STAKE - c["spent"]
         amount = min(room, state.max_buy_lamports(mint))
